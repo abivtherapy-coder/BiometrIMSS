@@ -20,9 +20,11 @@ test("la versión visible y la caché cargan los scripts corregidos", () => {
   for (const file of ["app.js", "animated-report.js", "logic.js", "report-image.js"]) {
     assert.ok(html.includes(file + "?v=7.2.0"), file);
   }
-  assert.ok(html.includes("themes/monthly-theme.js?v=7.5.4-navidad"));
+  assert.ok(html.includes("themes/monthly-theme.js?v=7.5.5-navidad-integral"));
+  assert.ok(html.includes('data-season-theme="christmas"'));
+  assert.ok(worker.includes("biometrimss-v7.5.5-navidad-integral"));
+  assert.ok(worker.includes("./themes/christmas-global.css?v=2.0.0"));
   assert.ok(html.includes("style.css?v=7.3.0"));
-  assert.ok(worker.includes("biometrimss-v7.5.4-navidad"));
   assert.ok(worker.includes("./app.js?v=7.2.0"));
   assert.ok(worker.includes("./animated-report.js?v=7.2.0"));
 });
@@ -30,6 +32,11 @@ test("la versión visible y la caché cargan los scripts corregidos", () => {
 test("la portada abre directamente y carga la capa navideña sin intro bloqueante", () => {
   assert.doesNotMatch(html, /brandIntro|biometrimss-intro-circle-v1/);
   assert.ok(html.includes("themes/christmas-reference.css?v=1.0.0"));
+  const theme = fs.readFileSync(path.join(root, "themes/monthly-theme.js"), "utf8");
+  const christmas = fs.readFileSync(path.join(root, "themes/christmas-global.css"), "utf8");
+  assert.match(theme, /dataset\.seasonTheme === "christmas"[\s\S]*?id === "diciembre"/);
+  assert.match(theme, /christmas-global\.css\?v=2\.0\.0/);
+  assert.match(christmas, /FELIZ NAVIDAD/);
   assert.doesNotMatch(worker, /biometrimss-intro-circle-v1/);
   assert.ok(worker.includes("christmas-reference.css?v=1.0.0"));
 });
