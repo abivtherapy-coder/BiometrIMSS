@@ -1,7 +1,7 @@
 (function initializeMonthlyTheme() {
   "use strict";
 
-  const THEME_VERSION = "7.5.4-navidad";
+  const THEME_VERSION = "7.5.5-navidad-integral";
   const SEPTEMBER_CHARACTER = "assets/biometrimss-charro-septiembre-v1.png";
   const themes = [
     ["enero", "Año Nuevo", "✦"],
@@ -19,6 +19,10 @@
   ];
 
   function getTheme() {
+    // La temporada visual navideña es independiente del mes operativo real.
+    if (document.documentElement.dataset.seasonTheme === "christmas") {
+      return themes.find(([id]) => id === "diciembre");
+    }
     const requested = new URLSearchParams(window.location.search).get("theme");
     return themes.find(([id]) => id === String(requested || "").toLowerCase()) || themes[new Date().getMonth()];
   }
@@ -269,7 +273,7 @@
     ensureSeasonalStyles(id);
     const globalChristmas = document.createElement("link");
     globalChristmas.rel = "stylesheet";
-    globalChristmas.href = "themes/christmas-global.css?v=1.0.0";
+    globalChristmas.href = "themes/christmas-global.css?v=2.0.0";
     document.head.append(globalChristmas);
     normalizePermissionLabels();
 
