@@ -253,3 +253,116 @@ html[data-season-theme="christmas"] .digital-report-header::after {
   html[data-season-theme="christmas"] .topbar::after,
   html[data-season-theme="christmas"] .stat-card::after { display:none!important; }
 }
+
+
+/* Refuerzo integral: todos los módulos, no únicamente el encabezado y el inicio. */
+html[data-season-theme="christmas"] main .card,
+html[data-season-theme="christmas"] main [class$="-card"],
+html[data-season-theme="christmas"] main [class*="-panel"],
+html[data-season-theme="christmas"] main .assistant-console,
+html[data-season-theme="christmas"] main .assistant-boundary {
+  border-color:#e5d9c9;
+  background-color:rgba(255,255,255,.97);
+  box-shadow:0 7px 20px rgba(25,48,75,.075);
+}
+html[data-season-theme="christmas"] main .section-heading,
+html[data-season-theme="christmas"] main .page-heading,
+html[data-season-theme="christmas"] main .report-page-heading {
+  color:#20354c;
+}
+html[data-season-theme="christmas"] main .eyebrow,
+html[data-season-theme="christmas"] main .section-heading .eyebrow,
+html[data-season-theme="christmas"] main .page-heading .eyebrow {
+  color:#a92335;
+  letter-spacing:.13em;
+}
+html[data-season-theme="christmas"] main button:not(.nav-item):not(.assistant-provider):not(.assistant-topic) {
+  accent-color:#b82032;
+}
+html[data-season-theme="christmas"] main .button-primary,
+html[data-season-theme="christmas"] main button[type="submit"] {
+  color:#fff;
+  border-color:#a51e30;
+  background:linear-gradient(135deg,#c52a3c,#941c2d);
+  box-shadow:0 5px 13px rgba(87,14,28,.16);
+}
+html[data-season-theme="christmas"] main .button-secondary,
+html[data-season-theme="christmas"] main .chip-button,
+html[data-season-theme="christmas"] main .text-button {
+  border-color:#e6d9c8;
+}
+html[data-season-theme="christmas"] main .form-card,
+html[data-season-theme="christmas"] main form:not([method="dialog"]) {
+  border-color:#e5d9c9;
+}
+html[data-season-theme="christmas"] main label,
+html[data-season-theme="christmas"] main .field-label {
+  color:#344b63;
+}
+html[data-season-theme="christmas"] main input,
+html[data-season-theme="christmas"] main select,
+html[data-season-theme="christmas"] main textarea {
+  border-radius:13px;
+}
+html[data-season-theme="christmas"] main input:focus,
+html[data-season-theme="christmas"] main select:focus,
+html[data-season-theme="christmas"] main textarea:focus {
+  border-color:#b82032;
+  box-shadow:0 0 0 3px rgba(184,32,50,.12);
+}
+html[data-season-theme="christmas"] main .calendar-toolbar,
+html[data-season-theme="christmas"] main .history-toolbar,
+html[data-season-theme="christmas"] main .report-actions {
+  gap:9px;
+}
+html[data-season-theme="christmas"] main .calendar-day.is-selected,
+html[data-season-theme="christmas"] main .calendar-day.is-selected:hover {
+  color:#941c2d;
+  border-color:#b82032;
+  background:#fff0f1;
+}
+html[data-season-theme="christmas"] main .calendar-day.is-today:not(.is-selected) {
+  border-color:#c6a45e;
+}
+html[data-season-theme="christmas"] main .history-record,
+html[data-season-theme="christmas"] main .calendar-special,
+html[data-season-theme="christmas"] main .assistant-topic,
+html[data-season-theme="christmas"] main .assistant-provider {
+  border-color:#e5d9c9;
+  background:#fff;
+}
+html[data-season-theme="christmas"] main .status-badge,
+html[data-season-theme="christmas"] main .record-status {
+  border-radius:999px;
+}
+html[data-season-theme="christmas"] .bottom-nav .nav-item.is-active {
+  color:#a91f32;
+  background:linear-gradient(180deg,#fff4f4,#ffe8eb);
+  box-shadow:inset 0 0 0 1px rgba(184,32,50,.08);
+}
+html[data-season-theme="christmas"] .bottom-nav::after {
+  content:"✦  FELIZ NAVIDAD  ✦";
+  display:block;
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 3px);
+  left:0;
+  padding:3px 0;
+  color:#a92335;
+  background:rgba(255,255,255,.9);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.2em;
+  text-align:center;
+  pointer-events:none;
+}
+html[data-season-theme="christmas"] .toast {
+  border:1px solid rgba(255,255,255,.18);
+}
+@media(max-width:600px) {
+  html[data-season-theme="christmas"] main .card,
+  html[data-season-theme="christmas"] main [class$="-card"],
+  html[data-season-theme="christmas"] main [class*="-panel"] {
+    border-radius:18px;
+  }
+}
