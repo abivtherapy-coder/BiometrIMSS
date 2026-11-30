@@ -1,4 +1,4 @@
-const CACHE_NAME = "biometrimss-v7.5.4-navidad";
+const CACHE_NAME = "biometrimss-v7.5.5-navidad-integral";
 const APP_SHELL = [
   "./usage.js?v=usage1",
   "./",
@@ -8,6 +8,7 @@ const APP_SHELL = [
   "./themes/september-viva.css?v=7.2.0",
   "./themes/q4-seasonal.css?v=7.5.4-navidad",
   "./themes/christmas-reference.css?v=1.0.0",
+  "./themes/christmas-global.css?v=2.0.0",
   "./themes/monthly-theme.js?v=7.5.4-navidad",
   "./logic.js?v=7.2.0",
   "./report-image.js?v=7.2.0",
@@ -73,6 +74,7 @@ self.addEventListener("fetch", (event) => {
     "/themes/september-viva.css",
     "/themes/q4-seasonal.css",
     "/themes/christmas-reference.css",
+    "/themes/christmas-global.css",
     "/assets/7AA47CC3-1646-484E-A630-9E70E523A486.png",
     "/assets/881D4859-FEF3-45D9-AEE1-892678FEEAA2.png",
     "/assets/A5BD8F79-366E-46CA-AAC1-43AD5E48DC52.png",
