@@ -267,6 +267,10 @@
     document.documentElement.style.setProperty("--theme-symbol", `"${symbol}"`);
     document.documentElement.style.setProperty("--theme-label", `"${label}"`);
     ensureSeasonalStyles(id);
+    const globalChristmas = document.createElement("link");
+    globalChristmas.rel = "stylesheet";
+    globalChristmas.href = "themes/christmas-global.css?v=1.0.0";
+    document.head.append(globalChristmas);
     normalizePermissionLabels();
 
     const header = document.querySelector(".topbar");
