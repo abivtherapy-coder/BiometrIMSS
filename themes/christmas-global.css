@@ -366,3 +366,34 @@ html[data-season-theme="christmas"] .toast {
     border-radius:18px;
   }
 }
+
+/* Fondo rojo navideño con nieve suave (como página Feliz Navidad de Abix, 2026-12-25) */
+html[data-season-theme="christmas"] { background:#7a0a14; }
+html[data-season-theme="christmas"] body {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255,190,90,.28), transparent 55%),
+    linear-gradient(180deg,#a1121f 0%,#8c0d18 45%,#6d0811 100%);
+  background-attachment: fixed;
+}
+html[data-season-theme="christmas"] body::before,
+html[data-season-theme="christmas"] body::after {
+  content:""; position:fixed; inset:-60px 0 0 0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle, rgba(255,255,255,.7) 0 1.1px, transparent 2px),
+    radial-gradient(circle, rgba(255,240,210,.8) 0 1px, transparent 1.8px);
+  background-size:150px 150px, 230px 230px, 95px 95px;
+  background-position:0 0, 60px 40px, 25px 80px;
+  animation:xmas-snowfall 26s linear infinite;
+}
+html[data-season-theme="christmas"] body::after {
+  background-size:190px 190px, 120px 120px, 280px 280px;
+  background-position:90px 10px, 10px 60px, 140px 30px;
+  opacity:.65; animation-duration:38s; animation-direction:reverse;
+}
+@keyframes xmas-snowfall { from{background-position:0 -150px,60px -190px,25px -15px} to{background-position:35px 150px,25px 270px,55px 175px} }
+html[data-season-theme="christmas"] .app-shell { position:relative; z-index:1; }
+@media (prefers-reduced-motion: reduce){
+  html[data-season-theme="christmas"] body::before,
+  html[data-season-theme="christmas"] body::after { animation:none; }
+}
