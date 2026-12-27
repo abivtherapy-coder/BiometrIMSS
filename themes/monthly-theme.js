@@ -1,7 +1,7 @@
 (function initializeMonthlyTheme() {
   "use strict";
 
-  const THEME_VERSION = "7.5.5-navidad-integral";
+  const THEME_VERSION = "7.6.3-ano-nuevo-2027";
   const SEPTEMBER_CHARACTER = "assets/biometrimss-charro-septiembre-v1.png";
   const themes = [
     ["enero", "Año Nuevo", "✦"],
@@ -19,12 +19,19 @@
   ];
 
   function getTheme() {
+    const requested = new URLSearchParams(window.location.search).get("theme");
+    const byRequest = themes.find(([id]) => id === String(requested || "").toLowerCase());
+    if (byRequest) return byRequest;
+    const now = new Date();
+    // Fin de año: del 26 al 31 de diciembre y todo enero, Año Nuevo.
+    if (now.getMonth() === 0 || (now.getMonth() === 11 && now.getDate() >= 26)) {
+      return themes.find(([id]) => id === "enero");
+    }
     // La temporada visual navideña es independiente del mes operativo real.
     if (document.documentElement.dataset.seasonTheme === "christmas") {
       return themes.find(([id]) => id === "diciembre");
     }
-    const requested = new URLSearchParams(window.location.search).get("theme");
-    return themes.find(([id]) => id === String(requested || "").toLowerCase()) || themes[new Date().getMonth()];
+    return themes[now.getMonth()];
   }
 
   function ensureSeasonalStyles(id) {
@@ -128,7 +135,8 @@
   const Q4_COPY = Object.freeze({
     octubre: { header: "Halloween", theme: "¡Halloween!", slogan: "EL COMPROMISO TAMBIÉN DA VIDA" },
     noviembre: { header: "Día de Muertos", theme: "Día de Muertos", slogan: "HONRAMOS LA VIDA EN CADA GUARDIA" },
-    diciembre: { header: "Feliz Navidad", theme: "¡Feliz Navidad!", slogan: "LA SALUD NOS UNE EN CADA TEMPORADA" }
+    diciembre: { header: "Feliz Navidad", theme: "¡Feliz Navidad!", slogan: "LA SALUD NOS UNE EN CADA TEMPORADA" },
+    enero: { header: "Feliz Año Nuevo", theme: "¡Feliz Año Nuevo!", slogan: "UN AÑO NUEVO, LA MISMA ENTREGA" }
   });
 
   function decorateQ4(id) {
@@ -154,6 +162,11 @@
     hero.append(make("div", "q4-theme-label", `Tema del mes: ${copy.theme}`));
     hero.append(make("div", "q4-scene"));
 
+    if (id === "enero") {
+      hero.classList.add("q4-enero-hero");
+      home.classList.add("q4-enero-home");
+    }
+
     if (id === "diciembre") {
       hero.classList.add("q4-december-hero");
       const home = document.getElementById("view-home");
@@ -176,7 +189,7 @@
     if (reportLabel) reportLabel.textContent = `Ver informe · ${copy.header}`;
     if (reportTitle) reportTitle.textContent = `Informe · ${copy.header}`;
     if (reportHeading && !reportHeading.querySelector(".q4-report-icons")) {
-      const icons = id === "octubre" ? "👻  🎃  👻" : id === "noviembre" ? "✿  🕯️  ✿" : "❄️  🎄  🎁";
+      const icons = id === "octubre" ? "👻  🎃  👻" : id === "noviembre" ? "✿  🕯️  ✿" : id === "enero" ? "✦  🎆  ✦" : "❄️  🎄  🎁";
       reportHeading.append(make("span", "q4-report-icons", icons));
     }
   }
@@ -265,16 +278,42 @@
     hero.insertAdjacentElement("afterend", handoff);
   }
 
+
+  // Avatar según el momento del día (solo enero): mañana 6-12,
+  // tarde 12-19, noche 19-1, madrugada 1-6, hora local.
+  function dayMoment() {
+    const forced = new URLSearchParams(window.location.search).get("moment");
+    if (["manana", "tarde", "noche", "madrugada"].includes(String(forced || "").toLowerCase())) {
+      return String(forced).toLowerCase();
+    }
+    const h = new Date().getHours();
+    if (h >= 6 && h < 12) return "manana";
+    if (h >= 12 && h < 19) return "tarde";
+    if (h >= 19 || h < 1) return "noche";
+    return "madrugada";
+  }
+
+  function applyDayMoment() {
+    document.documentElement.dataset.dayMoment = dayMoment();
+  }
+
   function applyTheme() {
     const [id, label, symbol] = getTheme();
     document.documentElement.dataset.monthTheme = id;
     document.documentElement.style.setProperty("--theme-symbol", `"${symbol}"`);
     document.documentElement.style.setProperty("--theme-label", `"${label}"`);
     ensureSeasonalStyles(id);
-    const globalChristmas = document.createElement("link");
-    globalChristmas.rel = "stylesheet";
-    globalChristmas.href = "themes/christmas-global.css?v=2.0.0";
-    document.head.append(globalChristmas);
+    if (id === "enero") {
+      document.documentElement.dataset.seasonTheme = "newyear";
+      applyDayMoment();
+      window.setInterval(applyDayMoment, 60000);
+    }
+    const globalTheme = document.createElement("link");
+    globalTheme.rel = "stylesheet";
+    globalTheme.href = id === "enero"
+      ? "themes/enero-global.css?v=1.2.0"
+      : "themes/christmas-global.css?v=2.7.0";
+    document.head.append(globalTheme);
     normalizePermissionLabels();
 
     const header = document.querySelector(".topbar");
